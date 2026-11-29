@@ -1,0 +1,5 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#153c33"><title>{% block title %}RecipeApp{% endblock %} · Recipe Studio</title><link rel="stylesheet" href="{{ url_for('static',filename='style.css') }}"></head>
+<body><header class="topbar"><a class="brand" href="{{url_for('index')}}"><span class="mark">✳</span> RECIPE <strong>STUDIO</strong></a><nav><a href="{{url_for('index')}}">Explore recipes</a><a href="{{url_for('report')}}">Download report</a>{% if config.ENABLE_WRITES %}<a class="navcta" href="{{url_for('new')}}">+ Add recipe</a>{% endif %}</nav></header>
+<main>{% with messages = get_flashed_messages(with_categories=true) %}{% for kind,message in messages %}<div class="alert {{kind}}">{{message}}</div>{% endfor %}{% endwith %}{% block content %}{% endblock %}</main>
+<footer>Recipe Studio · A browser-based edition of the original Python RecipeApp · {% if not config.ENABLE_WRITES %}Public read-only demo{% else %}Editing enabled{% endif %}</footer></body></html>
